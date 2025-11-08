@@ -8,7 +8,7 @@ const os = require("os");
 const { MongoClient, ObjectId } = require("mongodb");
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 4548;
 
 app.use(cors());
 app.use(express.json());
@@ -148,6 +148,11 @@ console.log('adding new item...');
   const { names, msisdn, rejectReason, type } = req.body;
   if (!names || !msisdn || !type) return res.status(400).json({ error: "Invalid input" });
 
+  /*
+  if(msisdn.length<10 || msisdn.includes('*')){
+    return res.status(400).json({data:msisdn, error: "Invalid msisdn" });
+  } */
+
 console.log('checking for existense of this msisdn');
 const caseA = await caseCollection.find({type:"swap"}).toArray();
 let continueState=true;
@@ -254,7 +259,7 @@ const Names=names.split('|');
 });
 
 // Delete forgery
-app.post("/admin/delete-case-data", async (req, res) => {
+app.post("/admin/delete-forgery", async (req, res) => {
   const { id } = req.body;
   if (!id) return res.status(400).json({ error: "Missing case ID" });
 
